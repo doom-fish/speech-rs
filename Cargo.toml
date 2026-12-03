@@ -9,7 +9,7 @@ description = "Safe Rust bindings for Apple's Speech framework — on-device spe
 authors = ["Per Johansson <per@doom.fish>"]
 keywords = ["speech", "transcription", "macos", "asr", "apple"]
 categories = ["api-bindings", "os::macos-apis", "multimedia::audio"]
-rust-version = "1.82"
+rust-version = "1.83"
 readme = "README.md"
 build = "build.rs"
 include = [
@@ -43,7 +43,7 @@ crate-type = ["lib"]
 async = []
 
 [dependencies]
-doom-fish-utils = { path = "../doom-fish-utils", version = ">=0.4.1, <0.5" }
+doom-fish-utils = { path = "../doom-fish-utils", version = "0.5.0" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Require doom-fish-utils 0.5.
+
 ## [0.9.4] - 2026-12-02
 
 ### Fixed
