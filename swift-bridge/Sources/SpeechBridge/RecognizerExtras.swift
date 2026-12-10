@@ -163,18 +163,24 @@ public func sp_recognize_url_detailed_json(
     let request = SFSpeechURLRecognitionRequest(url: URL(fileURLWithPath: path))
     try spxApplyRequestPayload(requestPayload, recognizerPayload: recognizerPayload, to: request)
 
+    final class RecognitionOutcome: @unchecked Sendable {
+      let lock = NSLock()
+      var result: SFSpeechRecognitionResult?
+      var error: Error?
+    }
     let semaphore = DispatchSemaphore(value: 0)
     let gate = SPXFinalResultGate()
-    var finalResult: SFSpeechRecognitionResult?
-    var finalError: Error?
+    let outcome = RecognitionOutcome()
 
     let task = recognizer.recognitionTask(with: request) { result, error in
       guard
         gate.admits(
           hasResult: result != nil, isFinal: result?.isFinal ?? false, hasError: error != nil)
       else { return }
-      finalResult = result
-      finalError = error
+      outcome.lock.lock()
+      outcome.result = result
+      outcome.error = error
+      outcome.lock.unlock()
       semaphore.signal()
     }
 
@@ -183,6 +189,10 @@ public func sp_recognize_url_detailed_json(
     if waited == .timedOut {
       throw SPXBridgeError.timedOut("recognition timed out after 120s")
     }
+    outcome.lock.lock()
+    let finalResult = outcome.result
+    let finalError = outcome.error
+    outcome.lock.unlock()
     if let finalError {
       throw SPXBridgeError.framework(finalError)
     }

@@ -7,9 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-10
+
 ### Changed
 
 - Require doom-fish-utils 0.5.
+
+### Fixed
+
+- Synchronize speech recognition and custom language model completion outputs with `NSLock`-guarded boxes and annotate `liveSessions` with `nonisolated(unsafe)`.
 
 ## [0.9.4] - 2026-12-02
 

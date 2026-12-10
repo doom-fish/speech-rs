@@ -10,7 +10,7 @@ Safe Rust bindings for Apple's [Speech](https://developer.apple.com/documentatio
 
 ```toml
 [dependencies]
-speech = "0.9"
+speech = "0.10"
 ```
 
 ## Requirements
@@ -43,7 +43,7 @@ Speech.framework's callback-handler and `async throws` APIs:
 
 ```toml
 [dependencies]
-speech = { version = "0.9", features = ["async"] }
+speech = { version = "0.10", features = ["async"] }
 ```
 
 ```rust,no_run

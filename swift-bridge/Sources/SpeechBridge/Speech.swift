@@ -357,7 +357,7 @@ private final class LiveSession {
 }
 
 private let liveSessionsLock = NSLock()
-private var liveSessions: [UnsafeMutableRawPointer: LiveSession] = [:]
+private nonisolated(unsafe) var liveSessions: [UnsafeMutableRawPointer: LiveSession] = [:]
 
 private func spxLiveSession(_ token: UnsafeMutableRawPointer?) -> LiveSession? {
     guard let token else { return nil }

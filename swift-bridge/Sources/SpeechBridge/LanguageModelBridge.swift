@@ -15,7 +15,11 @@ private func spxPrepareCustomLanguageModel(
   let assetURL = URL(fileURLWithPath: assetPath)
   let configuration = try spxMakeLanguageModelConfiguration(from: configurationPayload)
   let semaphore = DispatchSemaphore(value: 0)
-  var finalError: Error?
+  final class PrepareErrorBox: @unchecked Sendable {
+    let lock = NSLock()
+    var error: Error?
+  }
+  let errorBox = PrepareErrorBox()
 
   if let clientIdentifier {
     if ignoresCache {
@@ -25,7 +29,9 @@ private func spxPrepareCustomLanguageModel(
         configuration: configuration,
         ignoresCache: true
       ) { error in
-        finalError = error
+        errorBox.lock.lock()
+        errorBox.error = error
+        errorBox.lock.unlock()
         semaphore.signal()
       }
     } else {
@@ -34,7 +40,9 @@ private func spxPrepareCustomLanguageModel(
         clientIdentifier: clientIdentifier,
         configuration: configuration
       ) { error in
-        finalError = error
+        errorBox.lock.lock()
+        errorBox.error = error
+        errorBox.lock.unlock()
         semaphore.signal()
       }
     }
@@ -50,7 +58,9 @@ private func spxPrepareCustomLanguageModel(
       configuration: configuration,
       ignoresCache: true
     ) { error in
-      finalError = error
+      errorBox.lock.lock()
+      errorBox.error = error
+      errorBox.lock.unlock()
       semaphore.signal()
     }
   } else {
@@ -61,7 +71,9 @@ private func spxPrepareCustomLanguageModel(
       clientIdentifier: fallbackIdentifier,
       configuration: configuration
     ) { error in
-      finalError = error
+      errorBox.lock.lock()
+      errorBox.error = error
+      errorBox.lock.unlock()
       semaphore.signal()
     }
   }
@@ -69,6 +81,9 @@ private func spxPrepareCustomLanguageModel(
   if semaphore.wait(timeout: .now() + .seconds(120)) == .timedOut {
     throw SPXBridgeError.timedOut("custom language model preparation timed out after 120s")
   }
+  errorBox.lock.lock()
+  let finalError = errorBox.error
+  errorBox.lock.unlock()
   if let finalError {
     throw SPXBridgeError.framework(finalError)
   }
