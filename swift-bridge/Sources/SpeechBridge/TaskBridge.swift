@@ -489,7 +489,7 @@ public func sp_audio_buffer_task_native_format_json(_ token: UnsafeMutableRawPoi
   }
 }
 
-private func spxMakeFloatBuffer(
+func spxMakeFloatBuffer(
   samples: UnsafePointer<Float>,
   sampleCount: Int,
   sampleRate: Double,
@@ -534,7 +534,7 @@ private func spxMakeFloatBuffer(
   return buffer
 }
 
-private func spxMakeInt16Buffer(
+func spxMakeInt16Buffer(
   samples: UnsafePointer<Int16>,
   sampleCount: Int,
   sampleRate: Double,

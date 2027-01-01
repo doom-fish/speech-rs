@@ -88,7 +88,7 @@ struct SPXSpeechAnalyzerOutputPayload: Codable, Sendable {
 
 #if SPEECH_HAS_MACOS26_SDK
 @available(macOS 26.0, *)
-private func spxAnalyzerAudioFormatPayload(_ format: AVAudioFormat) -> SPXAudioFormatPayload {
+func spxAnalyzerAudioFormatPayload(_ format: AVAudioFormat) -> SPXAudioFormatPayload {
   SPXAudioFormatPayload(
     sampleRate: format.sampleRate,
     channelCount: Int(format.channelCount),
@@ -258,7 +258,7 @@ private func spxModelRetention(from rawValue: String) throws -> SpeechAnalyzer.O
 }
 
 @available(macOS 26.0, *)
-private func spxMakeAnalyzerOptions(from payload: SPXSpeechAnalyzerOptionsPayload?) throws
+func spxMakeAnalyzerOptions(from payload: SPXSpeechAnalyzerOptionsPayload?) throws
   -> SpeechAnalyzer.Options?
 {
   guard let payload else { return nil }
@@ -269,7 +269,7 @@ private func spxMakeAnalyzerOptions(from payload: SPXSpeechAnalyzerOptionsPayloa
 }
 
 @available(macOS 26.0, *)
-private func spxMakeAnalysisContext(from payload: SPXAnalysisContextPayload) -> AnalysisContext {
+func spxMakeAnalysisContext(from payload: SPXAnalysisContextPayload) -> AnalysisContext {
   let context = AnalysisContext()
   if let contextualStrings = payload.contextualStrings {
     for (tag, values) in contextualStrings {
@@ -326,7 +326,7 @@ private func spxEncodeSpeechAttributedText(_ value: AttributedString) -> SPXSpee
 }
 
 @available(macOS 26.0, *)
-private func spxEncodeSpeechTranscriberResult(_ result: SpeechTranscriber.Result)
+func spxEncodeSpeechTranscriberResult(_ result: SpeechTranscriber.Result)
   -> SPXSpeechTranscriberResultPayload
 {
   SPXSpeechTranscriberResultPayload(
@@ -339,7 +339,7 @@ private func spxEncodeSpeechTranscriberResult(_ result: SpeechTranscriber.Result
 }
 
 @available(macOS 26.0, *)
-private func spxEncodeSpeechDetectorResult(_ result: SpeechDetector.Result)
+func spxEncodeSpeechDetectorResult(_ result: SpeechDetector.Result)
   -> SPXSpeechDetectorResultPayload
 {
   SPXSpeechDetectorResultPayload(

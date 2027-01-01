@@ -120,7 +120,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 - `LiveRecognition` for live transcription from the microphone, and `LiveRecognition::start_accumulated` to keep the text from before a pause
 - `DetailedRecognitionResult`, `Transcription`, `TranscriptionSegmentDetails`, `DetailedRecognitionMetadata`, `VoiceAnalytics`, `AcousticFeature`
 - `SpeechLanguageModel::prepare_custom_language_model*`, `LanguageModelConfiguration`, and `SFCustomLanguageModelData` authoring/export helpers
-- `SpeechAnalyzer`, `SpeechTranscriber`, `SpeechDetector`, `AnalysisContext`, `SpeechModels`, and `AssetInventory` for whole-file analysis; live `SpeechAnalyzer` input (`AnalyzerInput` streams) is not supported yet
+- `SpeechAnalyzer`, `SpeechTranscriber`, `SpeechDetector`, `AnalysisContext`, `SpeechModels`, and `AssetInventory` for whole-file analysis
+- `SpeechAnalyzerSession` for live `SpeechAnalyzer` input: append `f32` or `i16` samples while the analysis runs, and receive each result as the analyzer produces it
 - attributed `SpeechTranscriptionResult` values with Speech confidence/time-range spans plus `SpeechModule`/`SpeechModuleResult` traits
 - `DictationTranscriber` with presets or explicit dictation options, locale discovery, compatible-audio-format inspection, and file-based transcription results
 - `RecognizerAvailabilityObserver` for `SFSpeechRecognizerDelegate`
@@ -163,6 +164,12 @@ cargo run --all-features --example 04_macos26_surface_smoke
 
 ```bash
 cargo run --example 06_transcription_live
+```
+
+`07_analyzer_session` appends speech to a `SpeechAnalyzerSession` in 100 ms chunks, as a live audio source would, and shows each volatile and final result:
+
+```bash
+cargo run --example 07_analyzer_session
 ```
 
 ## License
