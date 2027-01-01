@@ -1,16 +1,16 @@
 # speech-rs coverage audit v2 (vs MacOSX26.2.sdk)
 
 SDK_PUBLIC_SYMBOLS: 77
-VERIFIED: 70
-GAPS: 1
+VERIFIED: 71
+GAPS: 0
 EXEMPT: 6
-COVERAGE_PCT: 98.6%
+COVERAGE_PCT: 100.0%
 
 Audit methodology: SDK enumeration was performed against Speech.framework's Obj-C headers (SFErrors.h, SFSpeechRecognizer.h, SFSpeechRecognitionTask.h, SFSpeechRecognitionRequest.h, SFSpeechRecognitionResult.h, SFTranscription.h, SFTranscriptionSegment.h, SFSpeechRecognitionMetadata.h, SFVoiceAnalytics.h, SFSpeechLanguageModel.h) and the macOS-specific Swift interface (arm64e-apple-macos.swiftinterface). Symbols enumerated include top-level types (interfaces, protocols, structs, enums), constants, and macOS 26.0-specific additions. Deprecated methods are tracked separately under EXEMPT with their respective SDK deprecation attributes per v2 instructions.
 
 ## What these numbers measure
 
-Each row is one top-level symbol, so a row can be VERIFIED while some of its members are missing; member-level completeness is only checked for the classic Obj-C classes, by `tests/api_coverage.rs`. The known member gap is `SpeechAnalyzer`, which is wrapped for whole-file analysis only: `start(inputSequence:)`, `analyzeSequence(_:)`, `prepareToAnalyze(in:)`, `finalize(through:)`, `cancelAnalysis(before:)`, the volatile-range handler and streamed results are not bridged. The top-level symbol list was rechecked against MacOSX26.5.sdk on 2026-09-23 and no new top-level Speech types were found.
+Each row is one top-level symbol, so a row can be VERIFIED while some of its members are missing; member-level completeness is only checked for the classic Obj-C classes, by `tests/api_coverage.rs`. The known member gap is `SpeechAnalyzer`: `analyze_in_path` covers whole-file input and `SpeechAnalyzerSession` covers streamed input (`start(inputSequence:)`, `prepareToAnalyze(in:)`, `finalize(through:)`, `finalizeAndFinishThroughEndOfInput()`, `cancelAndFinishNow()` and streamed results), but `analyzeSequence(_:)`, `init(inputSequence:modules:options:analysisContext:volatileRangeChangedHandler:)`, `cancelAnalysis(before:)` and the volatile-range handler are not bridged. The top-level symbol list was rechecked against MacOSX26.5.sdk on 2026-09-23 and no new top-level Speech types were found.
 
 ## 🟢 VERIFIED
 | Symbol | Kind | Header | Wrapped by |
@@ -50,7 +50,7 @@ Each row is one top-level symbol, so a row can be VERIFIED while some of its mem
 | `Foundation.AttributeScopes.SpeechAttributes.ConfidenceAttribute` | struct | `Speech.swiftinterface` | `SpeechConfidenceAttribute` |
 | `Foundation.AttributeScopes.SpeechAttributes.TimeRangeAttribute` | struct | `Speech.swiftinterface` | `SpeechTimeRangeAttribute` |
 | `Foundation.AttributedString.rangeOfAudioTimeRangeAttributes(intersecting:)` | extension func | `Speech.swiftinterface` | `SpeechAttributedText::range_of_audio_time_range_attributes_intersecting` |
-| `SpeechAnalyzer` | actor | `Speech.swiftinterface` | `SpeechAnalyzer` (whole-file input only, see above) |
+| `SpeechAnalyzer` | actor | `Speech.swiftinterface` | `SpeechAnalyzer`, `SpeechAnalyzerSession` (see above) |
 | `SpeechModels` | enum | `Speech.swiftinterface` | `SpeechModels` |
 | `SpeechDetector` | class | `Speech.swiftinterface` | `SpeechDetector` |
 | `SpeechDetector.SensitivityLevel` | enum | `Speech.swiftinterface` | `SpeechDetectorSensitivityLevel` |
@@ -85,12 +85,12 @@ Each row is one top-level symbol, so a row can be VERIFIED while some of its mem
 | `SFCustomLanguageModelData.CompoundTemplate` | struct | `Speech.swiftinterface` | `CompoundTemplate` |
 | `SFCustomLanguageModelData.TemplateInsertableBuilder` | struct | `Speech.swiftinterface` | `TemplateInsertableBuilder` |
 | `SFCustomLanguageModelData.PhraseCountsFromTemplates` | struct | `Speech.swiftinterface` | `PhraseCountsFromTemplates` |
+| `AnalyzerInput` | struct | `Speech.swiftinterface` | `SpeechAnalyzerSession::{append_interleaved_f32,append_interleaved_i16}` and their `_at` variants for `bufferStartTime` |
 | `SFSpeechError.Code` (macOS 26 extension cases) | Swift extension | `Speech.swiftinterface` | `SpeechFrameworkErrorCode::{AudioDisordered,UnexpectedAudioFormat,NoModel,AssetLocaleNotAllocated,TooManyAssetLocalesAllocated,IncompatibleAudioFormats,ModuleOutputFailed,CannotAllocateUnsupportedLocale,InsufficientResources}` |
 
 ## 🔴 GAPS
 | Symbol | Kind | Header | Gap |
 | --- | --- | --- | --- |
-| `AnalyzerInput` | struct | `Speech.swiftinterface` | Not wrapped: the analyzer's streaming input (`init(inputSequence:modules:options:)`, `start(inputSequence:)`, `analyzeSequence(_:)`) is not bridged, so live `SpeechAnalyzer` input is not possible. |
 
 ## ⏭️ EXEMPT
 | Symbol | Kind | Header | Reason | SDK attribute |

@@ -353,10 +353,77 @@ extern "C" {
         final_flags: *const bool,
         count: usize,
     );
+
+    pub fn sp_speech_analyzer_session_start(
+        analyzer_json: *const c_char,
+        callback: AnalyzerEventCallback,
+        user_info: *mut c_void,
+        ctx_retain: ContextRefCallback,
+        ctx_release: ContextRefCallback,
+        out_status: *mut i32,
+        out_error_message: *mut *mut c_char,
+    ) -> *mut c_void;
+    pub fn sp_speech_analyzer_session_audio_format_json(
+        token: *mut c_void,
+        out_json: *mut *mut c_char,
+        out_error_message: *mut *mut c_char,
+    ) -> i32;
+    pub fn sp_speech_analyzer_session_append_f32(
+        token: *mut c_void,
+        samples: *const f32,
+        sample_count: usize,
+        sample_rate: f64,
+        channels: i32,
+        interleaved: bool,
+        has_start_time: bool,
+        start_seconds: f64,
+        out_error_message: *mut *mut c_char,
+    ) -> i32;
+    pub fn sp_speech_analyzer_session_append_i16(
+        token: *mut c_void,
+        samples: *const i16,
+        sample_count: usize,
+        sample_rate: f64,
+        channels: i32,
+        interleaved: bool,
+        has_start_time: bool,
+        start_seconds: f64,
+        out_error_message: *mut *mut c_char,
+    ) -> i32;
+    pub fn sp_speech_analyzer_session_finalize(
+        token: *mut c_void,
+        has_through_time: bool,
+        through_seconds: f64,
+        out_error_message: *mut *mut c_char,
+    ) -> i32;
+    pub fn sp_speech_analyzer_session_finish(
+        token: *mut c_void,
+        out_error_message: *mut *mut c_char,
+    ) -> i32;
+    pub fn sp_speech_analyzer_session_cancel(
+        token: *mut c_void,
+        out_error_message: *mut *mut c_char,
+    ) -> i32;
+    pub fn sp_speech_analyzer_session_release(token: *mut c_void);
+
+    #[doc(hidden)]
+    pub fn sp_analyzer_event_relay_exercise(
+        callback: AnalyzerEventCallback,
+        user_info: *mut c_void,
+        ctx_retain: ContextRefCallback,
+        ctx_release: ContextRefCallback,
+        detection_count: usize,
+        finish: bool,
+    );
 }
 
 pub type LiveCallback =
     unsafe extern "C" fn(user_info: *mut c_void, transcript: *const c_char, is_final: bool);
+
+/// Callback for `sp_speech_analyzer_session_start`. `event_json` is only valid
+/// for the duration of the call.
+pub type AnalyzerEventCallback =
+    unsafe extern "C" fn(user_info: *mut c_void, event_json: *const c_char);
 
 pub type TaskEventCallback =
     unsafe extern "C" fn(user_info: *mut c_void, payload_json: *const c_char);

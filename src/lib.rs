@@ -21,6 +21,7 @@
 pub mod async_api;
 
 pub mod analyzer;
+pub mod analyzer_session;
 pub mod asset_inventory;
 pub mod custom_language_model;
 pub mod dictation;
@@ -47,6 +48,7 @@ pub use analyzer::{
     SpeechTranscriberResultAttributeOption, SpeechTranscriptionOption,
     SpeechTranscriptionResult, UserDataTag,
 };
+pub use analyzer_session::{SpeechAnalyzerEvent, SpeechAnalyzerSession};
 pub use asset_inventory::{
     AssetInstallationProgress, AssetInstallationRequest, AssetInventory, AssetInventoryStatus,
 };
@@ -101,6 +103,7 @@ pub mod prelude {
         SpeechTranscriberReportingOption, SpeechTranscriberResultAttributeOption,
         SpeechTranscriptionOption, SpeechTranscriptionResult, UserDataTag,
     };
+    pub use crate::analyzer_session::{SpeechAnalyzerEvent, SpeechAnalyzerSession};
     pub use crate::asset_inventory::{
         AssetInstallationProgress, AssetInstallationRequest, AssetInventory,
         AssetInventoryStatus,
